@@ -19,7 +19,7 @@ const pool = new Pool({
 });
 
 // Static files (optional): serve built client if deployed together
-app.use(express.static('public'));
+app.use(express.static('Kunde'));
 
 app.get('/healthz', async (_req, res) => {
   try { await pool.query('SELECT 1'); res.status(200).send('ok'); }
