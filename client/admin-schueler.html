@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <title>Schülerliste – KMFahrschule Admin</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Verweis auf Admin CSS -->
+  <link rel="stylesheet" href="admin-style.css" />
+</head>
+<body>
+  <!-- TEST-LOGIN-BUTTON (nur für Entwicklung/Debugging) -->
+  <div id="testLoginDev" style="position:fixed;top:20px;right:20px;z-index:9999;">
+    <button id="devLoginBtn"
+      style="background:#c91b1b;color:#fff;padding:12px 18px;font-size:17px;
+      border:none;border-radius:9px;box-shadow:0 0 8px #a00;cursor:pointer;font-weight:bold;">
+      DEV-TEST-LOGIN (ADMIN)
+    </button>
+  </div>
+
+  <header>
+    <img src="assets/KMFahrschule_Logo.png" alt="KMFahrschule Logo" class="logo-img" />
+    <h2>Admin – Schülerliste</h2>
+  </header>
+  <nav class="nav">
+    <a href="admin-dashbord.html">Dashboard</a>
+    <a href="admin-kalender.html">Kalender</a>
+    <a href="admin-schueler.html" class="active">Schülerliste</a>
+    <a href="#" id="logoutBtn">Logout</a>
+  </nav>
+  <div class="main">
+    <h3>Alle Schüler</h3>
+    <table class="schueler-table" id="schuelerTable">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>E-Mail</th>
+          <th>Telefon</th>
+          <th>Aktionen</th>
+        </tr>
+      </thead>
+      <tbody id="schuelerTableBody">
+        <!-- Schüler werden hier eingefügt -->
+      </tbody>
+    </table>
+    <div class="info-empty" id="emptyMsg" style="display:none;">Noch keine Schüler vorhanden.</div>
+  </div>
+  <!-- Externes JavaScript -->
+  <script src="admin-schueler.js"></script>
+</body>
+</html>

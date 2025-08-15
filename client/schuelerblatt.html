@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <title>Schüler – Schülerblatt</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Externe CSS- und JS-Dateien werden später eingebunden -->
+  <link rel="stylesheet" href="schueler-style.css">
+  <script src="schuelerblatt.js" defer></script>
+</head>
+<body>
+  <div class="container">
+    <!-- Logo und Begrüßung -->
+    <div class="logo-wrap">
+      <img src="assets/KMFahrschule_Logo.png" alt="KMFahrschule Logo" class="logo-img" />
+      <div>
+        <div class="welcome" id="welcomeTitle"></div>
+        <div class="roleinfo" id="roleinfoText"></div>
+      </div>
+    </div>
+    <!-- NAVIGATION wie im Kalender -->
+    <nav class="nav-bar">
+      <a href="schueler-kalender.html" id="navKalender">Kalender</a>
+      <a href="meine-termine.html" id="navTermine">Meine Termine</a>
+      <a href="schuelerprofil.html" id="navProfil">Mein Profil</a>
+      <a href="schuelerblatt.html" class="active" id="navBlatt">Schülerblatt</a>
+      <button id="navLogout">Logout</button>
+    </nav>
+    <!-- Schülerblatt -->
+    <div class="section-title" id="blatt-title">Mein Schülerblatt – Ausbildungsstand & Bewertungen</div>
+    <div class="user-block" id="userBlock"></div>
+    <div class="tablewrap" id="schuelerblatt-table"></div>
+  </div>
+  <script src="schuelerblatt.js"></script>
+</body>
+</html>

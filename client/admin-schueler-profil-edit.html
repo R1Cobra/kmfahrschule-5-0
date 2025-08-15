@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <title>Schülerprofil – Admin</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="admin-style.css" />
+  <!-- Optional: eigenes Stylesheet für Profil-Edit, wenn nötig -->
+  <!-- <link rel="stylesheet" href="admin-profil-edit.css" /> -->
+</head>
+<body>
+  <!-- DEV-LOGIN-BUTTON für Entwicklung/Debugging -->
+  <div id="testLoginDev" style="position:fixed;top:20px;right:20px;z-index:9999;">
+    <button id="testLoginBtn"
+      style="background:#c91b1b;color:#fff;padding:12px 18px;font-size:17px;
+      border:none;border-radius:9px;box-shadow:0 0 8px #a00;cursor:pointer;font-weight:bold;">
+      DEV-TEST-LOGIN (ADMIN)
+    </button>
+  </div>
+
+  <div class="container">
+    <header>
+      <img src="assets/KMFahrschule_Logo.png" alt="Logo" class="logo-img">
+      <span class="header-title">Schülerprofil bearbeiten</span>
+    </header>
+    <nav class="nav-row">
+      <a href="admin-dashbord.html">Dashboard</a>
+      <a href="admin-kalender.html">Kalender</a>
+      <a href="admin-schueler-profil.html" class="active">Schülerprofile</a>
+      <a href="admin-schueler-archiv.html">Archiv</a>
+    </nav>
+
+    <div class="profil-card">
+      <div class="profil-header-row">
+        <a class="back-link-btn" href="admin-schueler-profil.html">
+          <!-- Pfeil-Icon als SVG -->
+          <svg style="height:1.1em;width:1.1em;margin-right:2px;" viewBox="0 0 24 24" fill="none">
+            <path d="M14.7 6.29a1 1 0 0 1 0 1.42L10.41 12l4.3 4.29a1 1 0 1 1-1.41 1.42l-5-5a1 1 0 0 1 0-1.42l5-5a1 1 0 0 1 1.41 0Z" fill="#007acc"/>
+          </svg>
+          Zurück zur Schülerliste
+        </a>
+      </div>
+
+      <form id="profilForm">
+        <div class="row-flex">
+          <div>
+            <label class="profil-label" for="vorname">Vorname</label>
+            <input class="profil-input" type="text" id="vorname" name="vorname" required>
+          </div>
+          <div>
+            <label class="profil-label" for="nachname">Nachname</label>
+            <input class="profil-input" type="text" id="nachname" name="nachname" required>
+          </div>
+        </div>
+        <div class="row-flex">
+          <div>
+            <label class="profil-label" for="telefon">Telefon</label>
+            <input class="profil-input" type="tel" id="telefon" name="telefon">
+          </div>
+          <div>
+            <label class="profil-label" for="halternummer">Halternummer</label>
+            <input class="profil-input" type="text" id="halternummer" name="halternummer">
+          </div>
+        </div>
+        <label class="profil-label" for="email">E-Mail</label>
+        <input class="profil-input" type="email" id="email" name="email">
+        <label class="profil-label" for="ausweis">Lernfahrausweis hochladen</label>
+        <span class="info-hint">(JPG/PNG, max. 2 MB)</span>
+        <input class="profil-input" type="file" id="ausweis" accept="image/*">
+        <div id="ausweisPreview"></div>
+        <div class="btn-row">
+          <button class="btn" type="submit">Speichern</button>
+          <a class="btn btn-abbruch" href="admin-schueler-profil.html">Abbrechen</a>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Externe JS-Datei -->
+  <script src="admin-profil-edit.js"></script>
+  <script>
+    // DEV-Login-Button (für Entwicklung)
+    document.getElementById("testLoginBtn").onclick = function() {
+      localStorage.setItem('role', 'admin');
+      localStorage.setItem('user', 'marco@kmf.ch');
+      localStorage.setItem('name', 'Marco');
+      alert('TEST-LOGIN gesetzt!\n\nJetzt Seite neu laden.');
+    };
+  </script>
+</body>
+</html>

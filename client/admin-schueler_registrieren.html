@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin – Schüler registrieren</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Dein Admin CSS -->
+  <link rel="stylesheet" href="admin-style.css" />
+</head>
+<body>
+  <!-- DEV-LOGIN-BUTTON für Entwicklung/Debugging -->
+  <div id="testLoginDev" style="position:fixed;top:20px;right:20px;z-index:9999;">
+    <button id="devLoginBtn"
+      style="background:#c91b1b;color:#fff;padding:12px 18px;font-size:17px;
+      border:none;border-radius:9px;box-shadow:0 0 8px #a00;cursor:pointer;font-weight:bold;">
+      DEV-TEST-LOGIN (ADMIN)
+    </button>
+  </div>
+
+  <div class="container">
+    <header>
+      <img src="assets/KMFahrschule_Logo.png" alt="Logo" class="logo-img">
+      <span class="header-title">Schüler registrieren</span>
+    </header>
+    <div class="nav-row">
+      <nav>
+        <a href="admin-dashbord.html">Dashboard</a>
+        <a href="admin-kalender.html">Kalender</a>
+        <a href="admin-schueler-profil.html">Schülerprofile</a>
+        <a href="admin-schueler-archiv.html">Archiv</a>
+      </nav>
+    </div>
+    <div class="profil-card">
+      <div class="profil-header-row">
+        <a class="back-link-btn" href="admin-schueler-profil.html">
+          <svg style="height:1.1em;width:1.1em;margin-right:2px;" viewBox="0 0 24 24" fill="none"><path d="M14.7 6.29a1 1 0 0 1 0 1.42L10.41 12l4.3 4.29a1 1 0 1 1-1.41 1.42l-5-5a1 1 0 0 1 0-1.42l5-5a1 1 0 0 1 1.41 0Z" fill="#007acc"/></svg>
+          Zurück zur Schülerliste
+        </a>
+      </div>
+      <form id="registerForm" autocomplete="off">
+        <div class="row-flex">
+          <div>
+            <label class="profil-label" for="vorname">Vorname</label>
+            <input class="profil-input" type="text" id="vorname" required>
+          </div>
+          <div>
+            <label class="profil-label" for="nachname">Nachname</label>
+            <input class="profil-input" type="text" id="nachname" required>
+          </div>
+        </div>
+        <div class="row-flex">
+          <div>
+            <label class="profil-label" for="telefon">Telefon</label>
+            <input class="profil-input" type="text" id="telefon" required>
+          </div>
+          <div>
+            <label class="profil-label" for="halternummer">Halternummer</label>
+            <input class="profil-input" type="text" id="halternummer" required>
+          </div>
+        </div>
+        <label class="profil-label" for="email">E-Mail</label>
+        <input class="profil-input" type="email" id="email" required>
+
+        <label class="profil-label" for="geburtsdatum">Geburtsdatum</label>
+        <input class="profil-input" type="date" id="geburtsdatum" required>
+
+        <label class="profil-label" for="adresse">Adresse</label>
+        <input class="profil-input" type="text" id="adresse" required>
+
+        <label class="profil-label" for="kategorie">Kategorie</label>
+        <select class="profil-select" id="kategorie" required>
+          <option value="">Bitte auswählen…</option>
+          <option value="Kat. B">Kat. B</option>
+          <option value="Kat. BE">Kat. BE</option>
+          <option value="Kat. C">Kat. C</option>
+          <option value="Kat. CE">Kat. CE</option>
+        </select>
+
+        <label class="profil-label" for="ausweisBild">Führerausweis hochladen (Bild)</label>
+        <span class="info-hint">(JPG/PNG, optional)</span>
+        <input class="profil-input" type="file" id="ausweisBild" accept="image/*">
+
+        <div class="btn-row">
+          <button class="btn" type="submit">Schüler registrieren</button>
+          <a class="btn btn-abbruch" href="admin-schueler-profil.html">Abbrechen</a>
+        </div>
+        <div id="formMessage"></div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Verweis auf das externe JavaScript -->
+  <script src="admin-schueler-registrieren.js"></script>
+</body>
+</html>

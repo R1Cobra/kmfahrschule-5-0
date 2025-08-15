@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <title>Schülerprofil – Admin</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Wichtig: Dein Haupt-Admin-Stylesheet einbinden -->
+  <link rel="stylesheet" href="admin-style.css" />
+</head>
+<body>
+  <!-- DEV-LOGIN-BUTTON für Entwicklung/Debugging (kann später entfernt werden) -->
+  <div id="testLoginDev">
+    <button id="devLoginBtn">
+      DEV-TEST-LOGIN (ADMIN)
+    </button>
+  </div>
+
+  <div class="container">
+    <header>
+      <img src="assets/KMFahrschule_Logo.png" alt="Logo" class="logo-img">
+      <span class="header-title">Schülerprofil bearbeiten</span>
+    </header>
+    <div class="nav-row">
+      <nav>
+        <a href="admin-dashbord.html">Dashboard</a>
+        <a href="admin-kalender.html">Kalender</a>
+        <a href="admin-schueler-profil.html" class="active">Schülerprofile</a>
+        <a href="admin-schueler-archiv.html">Archiv</a>
+      </nav>
+    </div>
+    <div class="profil-card" id="profilCard">
+      <div class="profil-header-row">
+        <a class="back-link-btn" href="admin-schueler-profil.html">
+          <svg style="height:1.1em;width:1.1em;margin-right:2px;" viewBox="0 0 24 24" fill="none"><path d="M14.7 6.29a1 1 0 0 1 0 1.42L10.41 12l4.3 4.29a1 1 0 1 1-1.41 1.42l-5-5a1 1 0 0 1 0-1.42l5-5a1 1 0 0 1 1.41 0Z" fill="#007acc"/></svg>
+          Zurück zur Schülerliste
+        </a>
+      </div>
+      <form id="profilForm">
+        <div class="row-flex">
+          <div>
+            <label class="profil-label" for="vorname">Vorname</label>
+            <input class="profil-input" type="text" id="vorname" name="vorname" required>
+          </div>
+          <div>
+            <label class="profil-label" for="nachname">Nachname</label>
+            <input class="profil-input" type="text" id="nachname" name="nachname" required>
+          </div>
+        </div>
+        <div class="row-flex">
+          <div>
+            <label class="profil-label" for="telefon">Telefon</label>
+            <input class="profil-input" type="tel" id="telefon" name="telefon">
+          </div>
+          <div>
+            <label class="profil-label" for="halternummer">Halternummer</label>
+            <input class="profil-input" type="text" id="halternummer" name="halternummer">
+          </div>
+        </div>
+        <label class="profil-label" for="email">E-Mail</label>
+        <input class="profil-input" type="email" id="email" name="email">
+
+        <label class="profil-label" for="kategorie">Kategorie</label>
+        <select class="profil-select" id="kategorie" name="kategorie" required>
+          <option value="">Bitte auswählen…</option>
+          <option value="Kat. B">Kat. B</option>
+          <option value="Kat. BE">Kat. BE</option>
+          <option value="Kat. C">Kat. C</option>
+          <option value="Kat. CE">Kat. CE</option>
+        </select>
+
+        <label class="profil-label" for="ausweis">Lernfahrausweis hochladen</label>
+        <span class="info-hint">(JPG/PNG, max. 2 MB)</span>
+        <input class="profil-input" type="file" id="ausweis" accept="image/*">
+        <div id="ausweisPreview"></div>
+
+        <div class="btn-row">
+          <button class="btn" type="submit">Speichern</button>
+          <a class="btn btn-abbruch" href="admin-schueler-profil.html">Abbrechen</a>
+        </div>
+      </form>
+    </div>
+    <div id="errorMsg" class="fehlermeldung" style="display:none;"></div>
+  </div>
+  <script src="admin-schueler-profil-view.js"></script>
+</body>
+</html>

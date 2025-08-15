@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <title>Meine Termine – KMFahrschule</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="schueler-style.css">
+</head>
+<body>
+  <!-- DEV-TEST-LOGIN BUTTON (nur für Entwicklung/Debugging, später entfernen!) -->
+  <div id="testLoginDevSchueler">
+    <button id="testSchuelerBtn">
+      DEV-TEST-LOGIN (SCHÜLER)
+    </button>
+  </div>
+
+  <div class="container">
+    <!-- Header: Logo, Begrüßung, Logout -->
+    <div class="schueler-header">
+      <div>
+        <img src="assets/KMFahrschule_Logo.png" alt="KMFahrschule Logo" class="logo-img" />
+        <div class="schueler-welcome">
+          <span id="schueler-gruss">Hallo!</span>
+        </div>
+      </div>
+      <button class="logout-btn" id="logoutBtn">Logout</button>
+    </div>
+    <!-- Navigation -->
+    <div class="nav-btn-bar">
+      <a href="schueler-kalender.html">Kalender</a>
+      <a href="meine-termine.html" class="active">Meine Termine</a>
+      <a href="schuelerprofil.html">Mein Profil</a>
+      <a href="schuelerblatt.html">Schülerblatt</a>
+    </div>
+    <h2>Meine gebuchten Termine</h2>
+    <div>
+      <button class="btn btn-export" id="exportBtn">Alle Termine exportieren (.ics)</button>
+    </div>
+    <div class="termine-liste" id="termineList"></div>
+    <div class="empty-hint" id="noTermine">Du hast aktuell keine zukünftigen Buchungen.</div>
+  </div>
+    <!-- Externes JavaScript für deine Logik -->
+  <script src="meine-termine.js"></script>
+</body>
+</html>

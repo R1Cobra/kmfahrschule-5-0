@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <title>Admin – Dashboard</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Externe CSS-Datei (anlegen als admin-style.css) -->
+  <link rel="stylesheet" href="admin-style.css" />
+</head>
+<body>
+  <!-- Header mit Logo und Titel -->
+  <div class="container">
+    <header>
+      <img src="assets/KMFahrschule_Logo.png" alt="Logo" class="logo-img">
+      <h2>Adminbereich KMFahrschule</h2>
+    </header>
+    
+    <!-- Navigation -->
+    <div class="nav-row">
+      <nav>
+        <a href="admin-dashbord.html" class="active">Dashboard</a>
+        <a href="admin-kalender.html">Kalender</a>
+        <a href="admin-schueler-profil.html">Schülerliste</a>
+      </nav>
+      <button class="logout-btn" id="logoutBtn">Logout</button>
+    </div>
+
+    <!-- Dashboard-Titel -->
+    <div class="dashboard-title">
+      Willkommen, <span id="adminName"></span>!
+    </div>
+
+    <!-- Dashboard-Inhalt -->
+    <div class="dashboard-main">
+      <!-- Nächste Termine -->
+      <div class="dash-block">
+        <h3>Nächste Termine (7 Tage)</h3>
+        <div id="termineList" class="termine-list"></div>
+        <div class="to-btns">
+          <a href="admin-dashbord.html">Dashbord</a>
+          <a href="admin-kalender.html">Zum Kalender</a>
+          <a href="admin-schueler-profil.html">Schülerliste</a>
+        </div>
+      </div>
+      <!-- Schnellsuche -->
+      <div class="dash-block">
+        <h3>Schnellsuche (Schüler, Tel, Mail, Halter)</h3>
+        <div class="search-row">
+          <input type="text" id="searchInput" placeholder="Name, Telefon, E-Mail, Halter">
+          <button id="searchBtn">Suchen</button>
+        </div>
+        <div id="searchErgebnis"></div>
+      </div>
+      <!-- Notizen -->
+      <div class="dash-block">
+        <h3>Deine Notizen</h3>
+        <textarea id="adminNotes" placeholder="Persönliche Notizen (werden im Browser gespeichert)…"></textarea>
+      </div>
+    </div>
+  </div>
+
+  <!-- Externe JS-Datei (anlegen als admin-dashboard.js) -->
+  <script src="admin-dashboard.js"></script>
+</body>
+</html>

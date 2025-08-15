@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Login – KMFahrschule ToolDrive</title>
+  <link rel="stylesheet" href="login-style.css">
+  <script src="login.js" defer></script>
+</head>
+<body>
+  <!-- DEV-TEST-LOGIN BUTTONS (nur für Entwicklung/Debugging, später entfernen!) -->
+  <div id="testLoginDev" style="position:fixed;top:20px;right:20px;z-index:9999;">
+    <button id="testAdminBtn">DEV-TEST-LOGIN (ADMIN)</button>
+  </div>
+  <div id="testLoginDevSchueler" style="position:fixed;top:70px;right:20px;z-index:9998;">
+    <button id="testSchuelerBtn">DEV-TEST-LOGIN (SCHÜLER)</button>
+  </div>
+
+  <div class="login-container">
+    <img src="assets/KMFahrschule_Logo.png" alt="KMFahrschule_Logo" class="logo" />
+    <h2>Login</h2>
+    <div class="info-text">
+      <span class="headline">Willkommen bei KMFahrschule ToolDrive!</span>
+      <div>
+        Mit deinem persönlichen Zugang kannst du dich als Fahrschüler*in anmelden, Profildaten hinterlegen und direkt Fahrstunden im Kalender reservieren.<br>
+        Wenn du noch keinen Zugang hast, registriere dich einfach neu.<br>
+      </div>
+    </div>
+    <input type="text" id="username" placeholder="E-Mail" autocomplete="username">
+    <input type="password" id="password" placeholder="Passwort" autocomplete="current-password">
+    <button id="loginBtn">Einloggen</button>
+    <div class="register-link">
+      <button type="button" id="toggleRegisterBtn">Neu registrieren</button>
+    </div>
+    <form class="register-form" id="registerForm" style="display: none;">
+      <label for="reg-username">Benutzername*</label>
+      <input type="text" id="reg-username" required minlength="3" maxlength="20" placeholder="Benutzername" autocomplete="off">
+      <label for="reg-password">Passwort*</label>
+      <input type="password" id="reg-password" required minlength="4" placeholder="Passwort" autocomplete="new-password">
+      <label for="reg-email">E-Mail-Adresse*</label>
+      <input type="email" id="reg-email" required placeholder="E-Mail-Adresse">
+      <button type="submit">Registrieren</button>
+      <button type="button" class="cancel-btn" id="cancelRegisterBtn">Abbrechen</button>
+      <div id="registerMsg"></div>
+    </form>
+  </div>
+  <!-- Externes JavaScript für deine Logik -->
+  <script src="login.js"></script>
+</body>
+</html>

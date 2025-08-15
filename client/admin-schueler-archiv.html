@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin – Archivierte Schüler</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Externes Haupt-Stylesheet -->
+  <link rel="stylesheet" href="admin-style.css" />
+  <!-- Optional: Externes Archiv-spezifisches Stylesheet -->
+  <link rel="stylesheet" href="admin-archiv.css" />
+</head>
+<body>
+  <!-- DEV-LOGIN-BUTTON (nur Entwicklung, später entfernen) -->
+  <div id="testLoginDev" style="position:fixed;top:20px;right:20px;z-index:9999;">
+    <button id="testLoginBtn"
+      style="background:#c91b1b;color:#fff;padding:12px 18px;font-size:17px;
+      border:none;border-radius:9px;box-shadow:0 0 8px #a00;cursor:pointer;font-weight:bold;">
+      DEV-TEST-LOGIN (ADMIN)
+    </button>
+  </div>
+
+  <div class="container">
+    <header>
+      <img src="assets/KMFahrschule_Logo.png" alt="Logo" class="logo-img">
+      <h2>Admin – Archivierte Schüler</h2>
+    </header>
+    <nav>
+      <a href="admin-dashbord.html">Dashboard</a>
+      <a href="admin-kalender.html">Kalender</a>
+      <a href="admin-schueler-profil.html">Schülerprofile</a>
+      <a href="admin-schueler-archiv.html" class="active">Archiv</a>
+      <a href="#" id="logoutBtn" style="margin-left:auto;">Logout</a>
+    </nav>
+    <div class="schuelerliste-title">Archivierte Schüler</div>
+    <div class="schuelerliste-table-wrap">
+      <div id="archivTable"></div>
+    </div>
+  </div>
+
+  <!-- Externe JS-Datei -->
+  <script src="admin-archiv.js"></script>
+  <script>
+    // DEV-Login-Button
+    document.getElementById("testLoginBtn").onclick = function() {
+      localStorage.setItem('role', 'admin');
+      localStorage.setItem('user', 'marco@kmf.ch');
+      localStorage.setItem('name', 'Marco');
+      alert('TEST-LOGIN gesetzt!\n\nJetzt Seite neu laden.');
+    };
+  </script>
+</body>
+</html>

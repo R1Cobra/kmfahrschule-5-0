@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin – Schülerprofile</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="admin-style.css" />
+</head>
+<body>
+
+  <!-- DEV-LOGIN-BUTTON (nur für Entwicklung, später entfernen) -->
+  <div id="testLoginDev" style="position:fixed;top:20px;right:20px;z-index:9999;">
+    <button id="devLoginBtn"
+      style="background:#c91b1b;color:#fff;padding:12px 18px;font-size:17px;
+      border:none;border-radius:9px;box-shadow:0 0 8px #a00;cursor:pointer;font-weight:bold;">
+      DEV-TEST-LOGIN (ADMIN)
+    </button>
+  </div>
+
+  <div class="container">
+    <header>
+      <img src="assets/KMFahrschule_Logo.png" alt="Logo" class="logo-img">
+      <h2>Admin – Schülerprofile</h2>
+    </header>
+    <nav>
+      <a href="admin-dashbord.html">Dashboard</a>
+      <a href="admin-kalender.html">Kalender</a>
+      <a href="admin-schueler-profil.html" class="active">Schülerprofile</a>
+      <a href="admin-schueler-archiv.html">Archiv</a>
+      <a href="#" id="logoutBtn" style="margin-left:auto;">Logout</a>
+    </nav>
+    <!-- Button zum Schüler erstellen -->
+    <div class="neu-btn-row">
+      <a href="admin-schueler-registrieren.html" class="btn-neu">
+        <svg viewBox="0 0 20 20" fill="none">
+          <circle cx="10" cy="10" r="9" stroke="white" stroke-width="2" fill="#28a745"/>
+          <rect x="9" y="5" width="2" height="10" rx="1" fill="white"/>
+          <rect x="5" y="9" width="10" height="2" rx="1" fill="white"/>
+        </svg>
+        Neuer Schüler
+      </a>
+    </div>
+    <div class="schuelerliste-title">Alle registrierten Schüler</div>
+    <div class="search-row">
+      <input type="text" id="searchInput" placeholder="Suche nach Vorname, Nachname, Telefon, Halternummer oder E-Mail…">
+    </div>
+    <div class="schuelerliste-table-wrap">
+      <div id="schuelerlisteTable"></div>
+    </div>
+  </div>
+
+  <!-- Externes JavaScript (nach dem HTML, damit das DOM geladen ist) -->
+  <script src="admin-schueler-profil.js"></script>
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <title>Schüler-Profil – KMFahrschule</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="schueler-style.css">
+</head>
+<body>
+  <div class="container">
+    <!-- Header mit Logo, Begrüßung und Logout ganz rechts -->
+    <div class="schueler-header" style="justify-content: space-between; width: 100%; padding-right: 8px;">
+      <div style="display: flex; align-items: center; gap: 24px;">
+        <img src="assets/KMFahrschule_Logo.png" alt="KMFahrschule Logo" class="logo-img" />
+        <div class="schueler-welcome">
+          <span id="schueler-gruss">Hallo!</span>
+        </div>
+      </div>
+      <button class="logout-btn">Logout</button>
+    </div>
+    <div class="nav-btn-bar" id="navBar">
+      <a href="schueler-kalender.html">Kalender</a>
+      <a href="meine-termine.html">Meine Termine</a>
+      <a href="schuelerprofil.html" class="active">Mein Profil</a>
+      <a href="schuelerblatt.html">Schülerblatt</a>
+    </div>
+    <h2>Schüler-Profil</h2>
+    <form class="profil-form" id="profilbereich">
+      <!-- Persönliche Angaben -->
+      <div class="profil-section">
+        <div class="profil-title">Persönliche Angaben</div>
+        <div class="profil-row">
+          <div>
+            <label class="profil-label">Name</label>
+            <input class="profil-input" id="profil-name" value="" readonly>
+          </div>
+          <div>
+            <label class="profil-label">Geburtsdatum</label>
+            <input class="profil-input" id="profil-geb" type="date" value="" readonly>
+          </div>
+        </div>
+        <div class="profil-row">
+          <div>
+            <label class="profil-label">Telefon</label>
+            <input class="profil-input" id="profil-tel" value="" readonly>
+          </div>
+          <div>
+            <label class="profil-label">E-Mail</label>
+            <input class="profil-input" id="profil-mail" value="" readonly>
+          </div>
+        </div>
+        <label class="profil-label">Adresse</label>
+        <input class="profil-input" id="profil-adr" value="" readonly>
+        <label class="profil-label">Halter-/Personennummer</label>
+        <input class="profil-input" id="profil-halternr" value="" readonly placeholder="Nummer vom Lernfahrausweis">
+      </div>
+      <!-- Lernfahrausweis -->
+      <div class="profil-section">
+        <div class="profil-title">Lernfahrausweis</div>
+        <span class="hinweis">Kein Lernfahrausweis hochgeladen.</span>
+      </div>
+      <div class="profil-section">
+        <div class="profil-title">Feedback / Kommentar</div>
+        <label class="profil-label">Kommentar / Hinweise</label>
+        <textarea class="profil-textarea" id="profil-kommentar" readonly></textarea>
+      </div>
+    </form>
+    <div id="changeuser"></div>
+  </div>
+  <script src="schuelerprofil.js"></script>
+</body>
+</html>

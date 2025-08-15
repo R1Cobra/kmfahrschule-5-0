@@ -1,0 +1,667 @@
+/* Grundlayout und Hintergrund */
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
+  background: #f8f9fb;
+  color: #222;
+}
+body {
+  background: linear-gradient(135deg, #e8f4fd 0%, #dbefff 100%);
+  min-height: 100vh;
+  margin: 0;
+  padding: 20px;
+  min-width: 0;
+  box-sizing: border-box;
+  width: 100vw;
+}
+
+/* ========== Container ========== */
+.container {
+  max-width: 1200px;
+  margin: 0 auto 24px auto;
+  width: 100%;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 3px 18px #0001;
+  padding: 36px 24px 42px 24px;
+}
+
+/* ========== Logo & Header ========== */
+.logo-img {
+  height: 54px;
+  max-width: 135px;
+  margin-right: 18px;
+  margin-bottom: 0;
+  display: inline-block;
+}
+.schueler-header,
+.logo-wrap {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin-bottom: 14px;
+  justify-content: space-between;
+}
+.schueler-welcome, .welcome {
+  font-size: 21px;
+  font-weight: bold;
+  color: #007acc;
+  margin-bottom: 2px;
+}
+.roleinfo {
+  color: #555;
+  font-size: 14px;
+  margin-bottom: 14px;
+}
+.logout-btn, button.logout-btn {
+  background: #d32f2f;
+  color: #fff;
+  border: none;
+  padding: 11px 25px;
+  border-radius: 9px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 1px 8px #d32f2f22;
+  transition: background 0.17s;
+}
+.logout-btn:hover, button.logout-btn:hover {
+  background: #b71c1c;
+}
+
+/* ========== Navigation ========== */
+.nav-bar, .nav-btn-bar {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 24px;
+  margin-top: 8px;
+  flex-wrap: wrap;
+}
+.nav-bar a, .nav-bar button, .nav-btn-bar a, .nav-btn-bar button {
+  text-decoration: none;
+  background: #007acc;
+  color: #fff;
+  padding: 13px 24px;
+  border-radius: 8px;
+  font-weight: bold;
+  font-size: 17px;
+  cursor: pointer;
+  box-shadow: 0 2px 8px #007acc15;
+  outline: none;
+  border: none;
+  min-width: 148px;
+  margin-bottom: 8px;
+  transition: background 0.15s;
+}
+.nav-bar a.active,
+.nav-btn-bar a.active,
+.nav-bar button.active,
+.nav-btn-bar button.active {
+  background: #005e99;
+  color: #fff;
+}
+.nav-bar a:hover,
+.nav-btn-bar a:hover,
+.nav-bar button:hover,
+.nav-btn-bar button:hover {
+  background: #005e99;
+}
+
+/* ========== Userbox / Profilanzeige ========== */
+.user-box {
+  width: 100%;
+  text-align: center;
+  margin-bottom: 20px;
+  padding: 14px 0;
+  background: #f4f7fa;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px #007acc13;
+}
+.username {
+  color: #007acc;
+  font-size: 23px;
+  font-weight: bold;
+  margin-bottom: 2px;
+}
+.userrole {
+  font-size: 15px;
+  color: #666;
+  margin-bottom: 5px;
+}
+.userdetails {
+  color: #111;
+  font-size: 15px;
+  margin-top: 8px;
+}
+
+/* ========== Content Bereich / Export-Button / Buttons allgemein ========== */
+.content-section {
+  width: 100%;
+  margin: 12px auto 0 auto;
+  text-align: left;
+  background: #f9fbfd;
+  border-radius: 10px;
+  padding: 24px 20px 18px 20px;
+  min-height: 120px;
+  box-shadow: 0 1px 6px #007acc11;
+}
+.content-section h4 {
+  margin: 10px 0 7px 0;
+  color: #007acc;
+}
+.content-section ul {
+  margin: 0 0 0 12px;
+  padding: 0;
+  list-style: disc inside;
+  font-size: 16px;
+}
+.content-section li {
+  margin-bottom: 5px;
+}
+button, .btn {
+  background: #007acc;
+  color: #fff;
+  border: none;
+  border-radius: 7px;
+  padding: 11px 21px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 1px 6px #007acc23;
+  margin-bottom: 5px;
+  margin-right: 5px;
+  transition: background 0.16s;
+}
+.btn-export {
+  background: #009879;
+  margin-right: 7px;
+}
+.btn:hover, button:hover { background: #005e99; }
+.btn-export:hover { background: #007960; }
+.empty-hint {
+  text-align: center;
+  margin: 38px 0 20px 0;
+  color: #666;
+  font-size: 15px;
+}
+
+/* ========== Terminliste ========== */
+.termine-liste { width: 100%; margin-top: 6px; }
+.termin-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-start;
+  border-bottom: 1px solid #e0e7ef;
+  padding: 13px 3px 13px 0;
+  background: #f8fafd;
+  border-radius: 8px;
+  margin-bottom: 6px;
+  box-shadow: 0 1px 4px #007acc0b;
+}
+.termin-icon-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin-right: 14px;
+  width: 48px;
+  min-width: 48px;
+}
+.termin-icon-col img {
+  height: 32px;
+  margin-bottom: 5px;
+}
+.termin-icon-label {
+  font-size: 12px;
+  font-weight: bold;
+  text-align: center;
+  color: #007acc;
+}
+.termin-info { flex: 1; min-width: 160px; }
+.termin-titel {
+  font-weight: bold;
+  font-size: 16px;
+  margin-bottom: 2px;
+  color: #007acc;
+}
+.termin-datum { font-size: 14px; margin-right: 8px; color: #222; }
+.termin-standort { font-size: 13px; color: #555; margin-top: 2px; }
+.termin-zeit { font-size: 13px; color: #111; }
+
+/* ========== Kalender-Tabellen-Stil (vereinfacht) ========== */
+.scroll-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  background: white;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+  margin-top: 10px;
+  max-height: 600px;
+}
+table {
+  border-collapse: collapse;
+  width: 100%;
+  min-width: 600px;
+  font-size: 13px;
+  background: white;
+}
+th, td {
+  border: 1px solid #ccc;
+  padding: 0;
+  text-align: center;
+  vertical-align: top;
+  position: relative;
+  height: 60px;
+  min-width: 90px;
+}
+th {
+  background-color: #007acc;
+  color: white;
+  padding: 8px 3px;
+  font-size: 14px;
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+td.blocked { background-color: #6c757d; color: white; }
+td.feiertag { background: #fbeee6; color: #a05a00; font-weight: bold; }
+.buchung-box {
+  position: absolute; left: 0; width: 100%;
+  min-height: 34px; color: white; font-size: 11px; text-align: center;
+  display: flex; flex-direction: row; align-items: center; justify-content: flex-start; z-index: 1; border-radius: 5px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.15); cursor: pointer; opacity: 0.98; padding: 0; top: 0; gap: 0;
+}
+.buchung-icon-col { display: flex; align-items: center; justify-content: center; height: 100%; min-width: 30px; padding-left: 7px; padding-right: 3px;}
+.buchung-icon-col img { height: 18px; display: block;}
+.buchung-info-col { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; width: 100%; min-width: 0; padding: 4px 2px 4px 2px; box-sizing: border-box;}
+.buchung-name { font-weight: bold; font-size: 12px; width: 100%; text-align: center; margin-bottom: 2px; white-space: nowrap; text-overflow: ellipsis; overflow: hidden;}
+.buchung-details { width: 100%; text-align: center; font-size: 11px; margin-bottom: 2px;}
+.buchung-standort { width: 100%; font-size: 10px; color: #e6eaf3; text-align: center; margin-top: 1px; word-break: break-word;}
+.farbe-auto { background: #007acc; }
+.farbe-anhaenger { background: #ff9800; }
+.farbe-lkw { background: #43a047; }
+.farbe-lkwanhaenger { background: #d32f2f; }
+.farbe-default { background: #5cb85c; }
+.farbe-belegt { background: #222 !important; color: #fff !important; }
+.belegt-label {
+  width: 100%; display: flex; align-items: center; justify-content: center; height: 100%;
+  font-size: 20px; font-weight: bold; letter-spacing: 1px;
+  color: #fff; text-shadow: 0 2px 4px rgba(0,0,0,0.16);
+  padding: 0; margin: 0;
+  text-align: center;
+}
+
+/* ========== SCHÜLERBLATT-TABELLE & BEWERTUNGEN (NEU) ========== */
+.section-title {
+  font-size: 22px;
+  color: #2196f3;
+  font-weight: 700;
+  margin: 28px 0 14px 0;
+}
+.user-block {
+  margin: 0 0 20px 0;
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+.user-label {
+  font-size: 16px;
+  color: #444;
+  padding: 10px 20px;
+  border-radius: 5px;
+  background: #f7fbff;
+  font-weight: 600;
+}
+.tablewrap {
+  overflow-x: auto;
+  border-radius: 10px;
+  background: #fafdff;
+  border: 1px solid #dae2ea;
+  box-shadow: 0 1px 4px #2196f307;
+  margin-bottom: 18px;
+}
+.bewertung-table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 14px;
+  background: #fafdff;
+  min-width: 900px;
+}
+.bewertung-table th, .bewertung-table td {
+  border: 1px solid #d2dbe3;
+  padding: 7px 7px;
+  text-align: center;
+}
+.bewertung-table th {
+  background: #2196f3;
+  color: #fff;
+  font-weight: 600;
+  position: sticky;
+  top: 0;
+  z-index: 3;
+}
+.bereich-header {
+  background: linear-gradient(90deg, #cfe7fa 30%, #e8f2fc 100%);
+  color: #135589;
+  font-weight: bold;
+  font-size: 18px;
+  text-align: left;
+  padding: 12px 8px !important;
+  border-top: 2px solid #2196f3;
+}
+.unterpunkt-label {
+  text-align: left;
+  font-size: 15px;
+  color: #336;
+  padding-left: 12px;
+  background: #f6faff;
+  border-left: 4px solid #e0eefd;
+}
+.bewertung-cell { min-width: 56px; }
+.bewertung-stars {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+}
+.bewertung-btn, .bewertung-btn[disabled] {
+  border: none;
+  background: none;
+  font-size: 17px;
+  color: #b0b8c2;
+  cursor: default;
+  pointer-events: none;
+  padding: 1px 2px;
+}
+.bewertung-btn.selected {
+  color: #2196f3;
+  font-weight: bold;
+}
+.bemerkung-cell {
+  min-width: 102px;
+  background: #f5faff;
+}
+.bemerkung-input {
+  width: 100%;
+  min-width: 70px;
+  max-width: 170px;
+  min-height: 22px;
+  padding: 4px 7px;
+  border-radius: 4px;
+  border: 1px solid #b6c5dd;
+  resize: vertical;
+  font-size: 13px;
+  background: #f6f6f6;
+  margin-bottom: 3px;
+  color: #6a6a6a;
+  pointer-events: none;
+}
+
+/* ========== Responsive Anpassungen ========== */
+@media (max-width: 1050px) {
+  .container { padding: 3px; }
+  .nav-bar a, .nav-bar button { font-size: 11px; padding: 7px 9px; }
+  .tablewrap { font-size: 11px; }
+  .bewertung-table th, .bewertung-table td { font-size: 11px; }
+  .bemerkung-input { max-width: 80px; }
+  .section-title { font-size: 16px; }
+}
+@media (max-width: 800px) {
+  .container { padding: 16px 5vw 22px 5vw; border-radius: 10px; }
+  .logo-img { height: 40px; }
+  .schueler-header, .nav-btn-bar { flex-direction: column; gap: 10px; align-items: flex-start; }
+  .content-section { padding: 14px 6px 12px 8px; }
+  .kalender-tabelle { min-width: 410px; font-size: 11px; }
+  .kalender-tabelle th, .kalender-tabelle td { min-width: 55px; font-size: 11px; }
+  .kalender-tabelle .zeitspalte { min-width: 48px; font-size: 12px; }
+}
+@media (max-width: 700px) {
+  .container { padding: 13px 2vw 18px 2vw; border-radius: 9px; max-width: 99vw; }
+  .logo-img { max-width: 80px; margin-right: 10px; }
+  .schueler-header { flex-direction: column; gap: 10px; align-items: flex-start; }
+  .nav-btn-bar { gap: 7px; margin-bottom: 19px; }
+  h2 { font-size: 1.08rem; margin-bottom: 11px; }
+  .btn-export { font-size: 0.95rem; padding: 8px 12px; }
+  .termin-item { padding: 7px 2px 7px 0; border-radius: 7px; }
+  .termin-icon-col img { height: 21px; }
+  .termin-icon-col { width: 32px; min-width: 32px; margin-right: 7px; }
+  .termin-titel { font-size: 13px; }
+  .termin-datum, .termin-zeit, .termin-standort { font-size: 11px; }
+  .btn, .btn-export { font-size: 11px; padding: 5px 8px; }
+  .termin-icon-label { font-size: 10px; }
+  .termin-info { min-width: 100px; }
+}
+@media (max-width: 600px) {
+  body { padding: 3vw 2vw; }
+  .container { max-width: 100vw; }
+  .logo-img { height: 27px; margin-right: 7px; }
+  th, td { min-width: 65px; font-size: 11px; }
+  table { min-width: 310px; }
+  .nav-bar { gap: 6px; }
+}
+/* ======= Grundlayout & Body ======= */
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
+  background: #f8f9fb;
+  color: #222;
+}
+body {
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 20px;
+  width: 100vw;
+}
+
+/* ======= Hauptcontainer ======= */
+.container {
+  max-width: 900px;
+  margin: 0 auto;
+  width: 100%;
+  background: #fff;
+  border-radius: 17px;
+  box-shadow: 0 3px 18px #0001;
+  padding: 36px 28px 36px 28px;
+  margin-bottom: 26px;
+}
+
+@media (max-width: 850px) {
+  .container {
+    padding: 13px 4vw 22px 4vw;
+    border-radius: 11px;
+    max-width: 99vw;
+  }
+}
+
+/* ======= Header: Begrüßung, Logo, Logout ======= */
+.schueler-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 25px;
+  gap: 24px;
+  width: 100%;
+  padding-right: 8px;
+}
+.logo-img {
+  height: 54px;
+  margin-right: 18px;
+  max-width: 140px;
+}
+.schueler-welcome {
+  font-size: 22px;
+  font-weight: bold;
+  color: #007acc;
+  margin-bottom: 2px;
+  letter-spacing: 0.03em;
+}
+.logout-btn {
+  background: #d32f2f;
+  color: #fff;
+  border: none;
+  padding: 11px 21px;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 1px 7px #d32f2f22;
+  transition: background 0.17s;
+}
+.logout-btn:hover {
+  background: #b71c1c;
+}
+
+/* ======= Navigation ======= */
+.nav-btn-bar {
+  display: flex;
+  gap: 18px;
+  margin-bottom: 28px;
+  margin-top: 2px;
+  flex-wrap: wrap;
+}
+.nav-btn-bar a {
+  text-decoration: none;
+  background: #007acc;
+  color: #fff;
+  padding: 10px 28px;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  transition: background 0.19s;
+  box-shadow: 0 2px 10px #007acc1a;
+  outline: none;
+  border: none;
+  display: inline-block;
+}
+.nav-btn-bar a.active,
+.nav-btn-bar a:hover,
+.nav-btn-bar a:focus {
+  background: #005fa3;
+}
+
+/* ======= Titel ======= */
+h2 {
+  color: #007acc;
+  font-size: 1.4rem;
+  font-weight: bold;
+  margin: 10px 0 22px 0;
+  letter-spacing: 0.02em;
+}
+
+/* ======= Profilformular ======= */
+.profil-form {
+  margin-top: 18px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* ======= Profil-Bereiche (Sektionen) ======= */
+.profil-section {
+  background: #f7fbfe;
+  border-radius: 11px;
+  box-shadow: 0 1px 8px #007acc08;
+  padding: 18px 18px 14px 18px;
+  margin-bottom: 16px;
+}
+.profil-title {
+  font-size: 17px;
+  font-weight: bold;
+  color: #007acc;
+  margin-bottom: 9px;
+  letter-spacing: 0.5px;
+}
+.profil-row {
+  display: flex;
+  gap: 13px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+.profil-row > div {
+  flex: 1;
+  min-width: 120px;
+}
+.profil-label {
+  font-weight: bold;
+  display: block;
+  margin-bottom: 2px;
+  margin-top: 7px;
+}
+.profil-input,
+.profil-textarea {
+  width: 100%;
+  padding: 7px 8px;
+  border-radius: 5px;
+  border: 1.5px solid #c8d0e7;
+  margin-bottom: 2px;
+  font-size: 15px;
+  background: #fff;
+  color: #222;
+}
+.profil-input[readonly],
+.profil-textarea[readonly] {
+  background: #f5f7fa;
+  color: #767676;
+}
+
+/* ======= Textarea ======= */
+.profil-textarea {
+  resize: vertical;
+  min-height: 38px;
+  max-width: 400px;
+}
+
+/* ======= Profilbild/Lernfahrausweis ======= */
+.profil-img {
+  width: 94px;
+  height: 62px;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 2px solid #e6eaf3;
+  margin-bottom: 9px;
+  margin-top: 2px;
+}
+.hinweis {
+  color: #b00;
+  font-size: 12.8px;
+  background: #fff4e6;
+  border-radius: 6px;
+  padding: 5px 9px;
+  margin-bottom: 7px;
+  display: block;
+}
+.saveinfo {
+  color: #278c2f;
+  font-size: 13px;
+  text-align: center;
+  margin-top: 7px;
+}
+
+/* ======= Responsive Anpassung ======= */
+@media (max-width: 700px) {
+  .profil-row { flex-direction: column; gap: 3px; }
+  .profil-section { padding: 10px 3vw; }
+  .container { padding: 7px 2vw 14px 2vw; }
+  .logo-img { height: 36px; }
+  .schueler-header { flex-direction: column; gap: 8px; align-items: flex-start; }
+  .nav-btn-bar { gap: 7px; margin-bottom: 19px; }
+  h2 { font-size: 1.09rem; margin-bottom: 11px; }
+  .profil-input, .profil-textarea { font-size: 14px; }
+  .logout-btn { padding: 9px 13px; font-size: 14px; }
+}
+@media (max-width: 420px) {
+  .container { padding: 0; border-radius: 0; box-shadow: none; }
+  .logo-img { height: 24px; margin-right: 5px; }
+  .profil-section { padding: 7px 1vw; }
+  .profil-input, .profil-textarea { font-size: 13px; }
+}
+
+/* ======= Hide Test-Login-Button auf Profilseite Standard (optional) ======= */
+#testLoginDevSchueler { display: none; }

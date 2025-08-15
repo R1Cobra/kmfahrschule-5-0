@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <title>Schüler – Kalender</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="schueler-style.css">
+  
+</head>
+<body>
+  <!-- TEST-LOGIN-BUTTON (nur für Entwicklung/Debugging, später entfernen!) -->
+  <div id="testLoginDevSchueler" style="position:fixed;top:70px;right:20px;z-index:9998;">
+    <button id="testSchuelerBtn">
+      DEV-TEST-LOGIN (SCHÜLER)
+    </button>
+  </div>
+  
+  <div class="container">
+    <!-- Logo und Begrüßung -->
+    <div class="logo-wrap">
+      <img src="assets/KMFahrschule_Logo.png" alt="KMFahrschule Logo" class="logo-img" />
+      <div>
+        <div class="welcome" id="welcomeTitle"></div>
+        <div class="roleinfo" id="roleinfoText"></div>
+      </div>
+    </div>
+    <!-- NAVIGATION -->
+    <nav class="nav-bar">
+      <a href="schueler-kalender.html" id="navKalender">Kalender</a>
+      <a href="meine-termine.html" id="navTermine">Meine Termine</a>
+      <a href="schuelerprofil.html" id="navProfil">Mein Profil</a>
+      <a href="schuelerblatt.html" id="navBlatt">Schülerblatt</a>
+      <button id="navLogout">Logout</button>
+      <button style="background:#009879; margin-left:auto;" id="navICS">Alle Termine als ICS exportieren</button>
+    </nav>
+
+    <div id="msgBox" class="msg-box"></div>
+
+    <!-- Wochen-Navigation -->
+    <div class="kalender-nav" style="display:flex; align-items:center; justify-content:center; gap:14px; margin-bottom:13px;">
+      <button id="kalender-prev" title="Vorherige Woche">◀ Zurück</button>
+      <span id="kalender-week-title">Woche</span>
+      <button id="kalender-next" title="Nächste Woche">Vor ▶</button>
+    </div>
+
+    <div class="scroll-wrapper">
+      <!-- FESTES EXCEL-Raster (06:00–21:00, Mo–So) -->
+      <table class="kalender-tabelle">
+        <thead>
+          <tr>
+            <th class="zeitspalte">Zeit</th>
+            <th>Montag</th>
+            <th>Dienstag</th>
+            <th>Mittwoch</th>
+            <th>Donnerstag</th>
+            <th>Freitag</th>
+            <th>Samstag</th>
+            <th>Sonntag</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- Jede Zeile = 1 Uhrzeit -->
+          <!-- 06:00 bis 21:00, je Stunde eine Zeile (kannst du für Viertelstundenraster einfach ergänzen) -->
+          <tr><td>06:00</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr><td>07:00</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr><td>08:00</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr><td>09:00</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr><td>10:00</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr><td>11:00</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr><td>12:00</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr><td>13:00</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr><td>14:00</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr><td>15:00</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr><td>16:00</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr><td>17:00</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr><td>18:00</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr><td>19:00</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr><td>20:00</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr><td>21:00</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- MODAL (Buchungsformular) -->
+    <div id="modalContainer" class="modal-overlay hidden">
+      <div class="modal">
+        <h4>Fahrzeugtyp wählen:</h4>
+        <div id="fahrzeugwahlPopup">
+          <div class="fahrzeug-option" data-type="auto">
+            <img src="assets/auto.png" alt="Auto">
+          </div>
+          <div class="fahrzeug-option" data-type="anhaenger">
+            <img src="assets/anhaenger.png" alt="Auto mit Anhänger">
+          </div>
+          <div class="fahrzeug-option" data-type="lkw">
+            <img src="assets/lkw.png" alt="LKW">
+          </div>
+          <div class="fahrzeug-option" data-type="lkwanhaenger">
+            <img src="assets/lkwanhaenger.png" alt="LKW mit Anhänger">
+          </div>
+        </div>
+        <div style="margin-top:15px;">
+          <label>Datum:
+            <input type="date" id="datewahl">
+          </label>
+        </div>
+        <div style="margin-top:15px;">
+          <label>Startzeit:
+            <select id="timewahl"></select>
+          </label>
+        </div>
+        <div style="margin-top:15px;">
+          <label>Dauer:
+            <select id="dauerwahl"></select>
+          </label>
+        </div>
+        <div style="margin-top:15px;" id="standortwahl-block">
+          <label>Standort:
+            <select id="standortwahl"></select>
+          </label>
+        </div>
+        <div style="margin-top:10px; display:none;" id="adressfeld-block">
+          <input type="text" id="adressfeld" placeholder="Eigene Adresse (z.B. Musterstr. 1, XY)" style="width:95%;">
+        </div>
+        <div id="zeitinfo"></div>
+        <div id="earliest-info"></div>
+        <div id="earliest-warning"></div>
+        <div id="modalError" class="modal-error-msg"></div>
+        <div style="margin-top:15px;">
+          <button id="buchungBestätigenBtn">Buchen</button>
+          <button id="buchungAbbrechenBtn">Abbrechen</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="schueler-kalender.js"></script>
+</body>
+</body>
+</html>
