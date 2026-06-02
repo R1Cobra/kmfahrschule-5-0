@@ -1,4 +1,4 @@
-# Fahrplan: KMFahrschule 5.0 – Vorschulungs-Tool planen & dokumentieren
+# Fahrplan: KMFahrschule 5.0 – Fahrschultool planen & dokumentieren
 
 > Dieser Plan ist bewusst in einfacher Sprache geschrieben. Er ist ein **Fahrplan/Strategiepapier** – es wird in diesem Schritt noch **nicht** programmiert. Du entscheidest danach, wann wir mit der Umsetzung starten.
 
@@ -6,9 +6,9 @@
 
 ## 1. Worum geht es? (Kontext)
 
-Du betreibst eine Fahrschule und möchtest dein bestehendes Programm **KMFahrschule 5.0** weiterentwickeln – mit Schwerpunkt auf der **Vorschulung** (die ersten Grundlagen, die ein Fahrschüler lernt). Ziel:
+Du betreibst eine Fahrschule und möchtest dein bestehendes Programm **KMFahrschule 5.0** zu einem vollständigen **Fahrschultool** ausbauen – also über die gesamte Ausbildung hinweg (von der Vorschulung bis zur Prüfungsreife). Ziel:
 
-- Ein **Vorschulungs-Tool**, mit dem du als Fahrlehrer die Lernpunkte pro Schüler dokumentierst (Sterne-Bewertung + Bemerkungen).
+- Ein **Fahrschultool**, mit dem du als Fahrlehrer die Lernpunkte pro Schüler dokumentierst (Sterne-Bewertung + Bemerkungen) – beginnend mit der Vorschulung.
 - Es soll auf **PC** (Verwaltung), **Tablet** (im Auto) und **Schüler-Handy** funktionieren – und überall **dieselben Daten** zeigen.
 - Du möchtest es später **online stellen** und mit einem **KI-Agenten (Claude Code) weiter ausbauen** können, auch ohne selbst programmieren zu können.
 
@@ -36,14 +36,14 @@ Du betreibst eine Fahrschule und möchtest dein bestehendes Programm **KMFahrsch
 
 ## 3. Der Fahrplan in Phasen (klein, sicher, Schritt für Schritt)
 
-Jede Phase ist ein abgeschlossenes, nutzbares Ergebnis. Reihenfolge: zuerst reparieren, was wackelt – dann das Vorschulungs-Tool, danach Komfort.
+Jede Phase ist ein abgeschlossenes, nutzbares Ergebnis. Reihenfolge: zuerst reparieren, was wackelt – dann das Fahrschultool, danach Komfort.
 
 | Phase | Was passiert | Dein Nutzen danach |
 |------|---------------|--------------------|
 | **0. Fundament: echter Login** | Login von Admin **und** Schüler funktioniert sicher über den Server; unsichere Test-Knöpfe entfernen. | Sichere Anmeldung – Grundlage für alles Weitere. |
 | **1. Profile in die Datenbank** | Schülerprofile (Name, Telefon, Kategorie, Ausweis usw.) zentral speichern statt im Browser. Vorhandene Daten einmalig importieren, damit nichts verloren geht. | Profile sind auf allen Geräten gleich. |
-| **2. Vorschulungs-Inhalte in die Datenbank** (Highlight) | Die Lernpunkte-Liste (Vorschulung, Grundschulung …) wird echte Datenbank-Information. Das Schülerblatt lädt sie vom Server. | Das digitale Vorschulungs-Blatt ist überall identisch. |
-| **3. Bewertungen + Bemerkungen** (Kernziel) | Sterne-Bewertung und Notizen pro Stunde/Lernpunkt zentral speichern. Admin (Tablet) schreibt, Schüler (Handy) sieht es live. | **Das Vorschulungs-Tool funktioniert komplett auf allen Geräten.** |
+| **2. Lerninhalte in die Datenbank** (Highlight) | Die Lernpunkte-Liste (Vorschulung, Grundschulung …) wird echte Datenbank-Information. Das Schülerblatt lädt sie vom Server. | Das digitale Schülerblatt ist überall identisch. |
+| **3. Bewertungen + Bemerkungen** (Kernziel) | Sterne-Bewertung und Notizen pro Stunde/Lernpunkt zentral speichern. Admin (Tablet) schreibt, Schüler (Handy) sieht es live. | **Das Fahrschultool funktioniert komplett auf allen Geräten.** |
 | **4. Tablet-im-Auto-Feinschliff** | Große Sterne-Knöpfe, gut bedienbar, verträgt kurze Funklöcher; gute Darstellung auf Handy/Tablet/PC. | Bequemes Bewerten direkt im Auto. |
 | **5. Kalender/Buchungen zentral** | Restliche Buchungs- und Sperr-Daten ebenfalls in die Datenbank. | Ein einziger, verlässlicher Kalender. |
 | **6. Später: Selbst-Bearbeitung + Datenschutz** | Du kannst Lernpunkte selbst ändern (ohne Code); Ausweisfotos sicher ablegen; Datenexport/-löschung (DSGVO). | Mehr Eigenständigkeit + rechtlich sauber. |
@@ -105,8 +105,8 @@ Damit du auch ohne Programmierkenntnisse sicher weiterbauen lassen kannst, richt
 - `server/scripts/migrate.js` – hier kommen die neuen Tabellen rein.
 - `server/server.js` – hier kommen die neuen Server-Funktionen (Schüler-Login, Profile, Lernpunkte, Bewertungen) rein; Tippfehler-Pfad korrigieren.
 - `client/login.js` – Login geradeziehen (Phase 0).
-- `client/admin-schuelerblatt.js` – Vorschulungs-Tool (Admin): Bewertungen über den Server.
-- `client/schuelerblatt.js` – Vorschulungs-Ansicht (Schüler, nur lesen).
+- `client/admin-schuelerblatt.js` – Schülerblatt/Bewertung (Admin): Bewertungen über den Server.
+- `client/schuelerblatt.js` – Schülerblatt-Ansicht (Schüler, nur lesen).
 
 ---
 
